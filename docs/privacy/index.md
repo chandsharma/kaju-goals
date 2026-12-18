@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # Kaju Goals Privacy Policy
 
-Effective: 24 November 2026
+Effective: 18 December 2026
 
 This Privacy Policy applies to **Kaju Goals**, the Android goal-tracking application. Kaju Goals is local-first, open source, and designed so that the developer does not receive a copy of your goals or progress.
 

@@ -1,12 +1,12 @@
 # Project context
 
-Last updated: 24 November 2026 (Asia/Kolkata)
+Last updated: 18 December 2026 (Asia/Kolkata)
 
 ## Current state
 
 Kaju Goals 1.0.0 is locally prepared and verified for its first public Google Play production release. The signed upload AAB, production listing, privacy policy, Data safety answers, icon, feature graphic, and four fictional-data phone screenshots are ready. Play Console submission is the remaining external step. The dominant loop works on the Pixel 9 Pro API 36 AVD: type an ordinary sentence or use a quick start, review an editable inferred measurement, create the goal, log or correct progress in two actions, backdate entries, inspect exact history and a weekly review, and organize growing lists with search, pinning, categories, duplication, and bulk archive.
 
-The public repository is `https://github.com/chandsharma/kaju-goals`. The user explicitly authorized a public Play production release on 24 November 2026. The production package is `com.chandsharma.kajugoals`; debug remains a separately installed `.debug` package, so physical-device development data is not overwritten.
+The public repository is `https://github.com/chandsharma/kaju-goals`. The user explicitly authorized a public Play production release, and local release preparation was completed on 18 December 2026. The production package is `com.chandsharma.kajugoals`; debug remains a separately installed `.debug` package, so physical-device development data is not overwritten.
 
 ## Product identity
 
@@ -57,7 +57,7 @@ The implementation uses Kotlin, Jetpack Compose, Material 3 foundations, Navigat
 
 ## Verification evidence
 
-Verified on 24 November 2026 using the `NoDoomPolicyPixel9Pro` Android 16/API 36 AVD at 1280 × 2856, 480 dpi and installed on the USB-connected physical Pixel 9 Pro without clearing or uninstalling its existing package data.
+Verified for release on 18 December 2026 using the `NoDoomPolicyPixel9Pro` Android 16/API 36 AVD at 1280 × 2856, 480 dpi. The earlier development build was installed on the USB-connected physical Pixel 9 Pro without clearing or uninstalling its existing package data.
 
 - `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:lintRelease :app:assembleRelease :app:bundleRelease :app:connectedDebugAndroidTest` — passed
 - `./gradlew :app:connectedDebugAndroidTest` — 12/12 tests passed on the AVD, including v1→v2→v3 migrations, natural-title inference, manual inference override, correction editing, quick-start/currency behavior, and weekly progress behavior

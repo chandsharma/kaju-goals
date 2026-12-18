@@ -1,6 +1,6 @@
 # Google Play listing and declarations
 
-Last updated: 24 November 2026 (Asia/Kolkata)
+Last updated: 18 December 2026 (Asia/Kolkata)
 
 This file records the answers used for Kaju Goals' initial public production release. Re-evaluate them whenever implementation, permissions, SDKs, or data flows change.
 

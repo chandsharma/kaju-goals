@@ -1,6 +1,6 @@
 # Release verification — Kaju Goals 1.0.0
 
-Verified: 24 November 2026 (Asia/Kolkata)
+Verified: 18 December 2026 (Asia/Kolkata)
 
 ## Artifact identity
 

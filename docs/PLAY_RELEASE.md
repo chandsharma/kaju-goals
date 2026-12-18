@@ -1,10 +1,10 @@
 # Google Play release route
 
-Last verified: 24 November 2026
+Last verified: 18 December 2026
 
 ## Kaju Goals release status
 
-The user authorized a public production release on 24 November 2026. Local release preparation is complete; Play Console submission/review state must be updated here after the external workflow.
+The user authorized a public production release. Local release preparation was completed on 18 December 2026; Play Console submission/review state must be updated here after the external workflow.
 
 | Item | Value |
 | --- | --- |
