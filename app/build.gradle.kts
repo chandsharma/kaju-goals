@@ -14,10 +14,30 @@ android {
         applicationId = "com.chandsharma.kajugoals"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0-dev"
+        versionCode = 3
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "com.chandsharma.kajugoals.KajuTestRunner"
+    }
+
+    signingConfigs {
+        val storePath = providers.environmentVariable("KAJU_UPLOAD_STORE_FILE").orNull
+        val storePasswordValue = providers.environmentVariable("KAJU_UPLOAD_STORE_PASSWORD").orNull
+        val keyAliasValue = providers.environmentVariable("KAJU_UPLOAD_KEY_ALIAS").orNull
+        val keyPasswordValue = providers.environmentVariable("KAJU_UPLOAD_KEY_PASSWORD").orNull
+        if (
+            storePath != null &&
+            storePasswordValue != null &&
+            keyAliasValue != null &&
+            keyPasswordValue != null
+        ) {
+            create("uploadRelease") {
+                storeFile = file(storePath)
+                storePassword = storePasswordValue
+                keyAlias = keyAliasValue
+                keyPassword = keyPasswordValue
+            }
+        }
     }
 
     buildTypes {
@@ -28,6 +48,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("uploadRelease")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -42,8 +63,8 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
         aidl = false
-        buildConfig = false
         shaders = false
     }
 

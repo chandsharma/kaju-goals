@@ -282,6 +282,7 @@ fun KajuGoalsApp(
                             syncState = state.sync,
                             onConnectOrSync = viewModel::connectOrSyncDrive,
                             onDisconnect = viewModel::disconnectDrive,
+                            onDeleteDriveBackup = viewModel::deleteDriveBackup,
                             onExportJson = { exportJsonLauncher.launch("kaju-goals-backup.json") },
                             onExportCsv = { exportCsvLauncher.launch("kaju-goals-data.csv") },
                             onImportJson = { importJsonLauncher.launch(arrayOf("application/json", "text/plain")) },

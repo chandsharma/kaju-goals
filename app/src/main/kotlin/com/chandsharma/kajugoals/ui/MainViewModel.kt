@@ -78,6 +78,7 @@ class MainViewModel @Inject constructor(
     private val sort = MutableStateFlow(GoalSort.RECENT)
     private val searchQuery = MutableStateFlow("")
     private val _events = MutableSharedFlow<MainEvent>(extraBufferCapacity = 8)
+    private var pendingDriveAction = DriveAction.SYNC
 
     val events = _events.asSharedFlow()
 
@@ -281,6 +282,16 @@ class MainViewModel @Inject constructor(
     }
 
     fun connectOrSyncDrive() {
+        pendingDriveAction = DriveAction.SYNC
+        requestDriveAccess()
+    }
+
+    fun deleteDriveBackup() {
+        pendingDriveAction = DriveAction.DELETE_REMOTE_BACKUP
+        requestDriveAccess()
+    }
+
+    private fun requestDriveAccess() {
         viewModelScope.launch {
             if (driveSyncCoordinator.state.value.isConnected) {
                 driveSyncCoordinator.markSyncing()
@@ -321,7 +332,28 @@ class MainViewModel @Inject constructor(
                     _events.emit(MainEvent.RequestDriveAuthorization(outcome.pendingIntent))
                 }
             }
-            is DriveAuthorizationOutcome.Ready -> syncWithToken(outcome.accessToken)
+            is DriveAuthorizationOutcome.Ready -> when (pendingDriveAction) {
+                DriveAction.SYNC -> syncWithToken(outcome.accessToken)
+                DriveAction.DELETE_REMOTE_BACKUP -> deleteRemoteBackupWithToken(outcome.accessToken)
+            }
+        }
+    }
+
+    private fun deleteRemoteBackupWithToken(accessToken: String) {
+        viewModelScope.launch {
+            driveSyncCoordinator.markSyncing()
+            runCatching { driveSyncCoordinator.deleteRemoteSnapshots(accessToken) }
+                .onSuccess {
+                    driveSyncCoordinator.disconnect()
+                    pendingDriveAction = DriveAction.SYNC
+                    _events.emit(MainEvent.Message("Drive backup deleted. Local data was kept."))
+                }
+                .onFailure { throwable ->
+                    pendingDriveAction = DriveAction.SYNC
+                    val message = throwable.userFacingSyncMessage()
+                    driveSyncCoordinator.markError(message)
+                    _events.emit(MainEvent.Message(message))
+                }
         }
     }
 
@@ -348,3 +380,8 @@ private data class GoalListPreferences(
     val sort: GoalSort,
     val searchQuery: String,
 )
+
+private enum class DriveAction {
+    SYNC,
+    DELETE_REMOTE_BACKUP,
+}

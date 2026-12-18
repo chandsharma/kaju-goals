@@ -1,6 +1,6 @@
 # Local Android environment
 
-Last verified: 19 November 2026
+Last verified: 24 November 2026
 
 Use this installed environment before downloading or installing anything.
 
@@ -9,7 +9,7 @@ Use this installed environment before downloading or installing anything.
 | Component | Existing location/version |
 | --- | --- |
 | Host | macOS arm64 |
-| JDK | OpenJDK 17.0.21 at `/opt/homebrew/Cellar/openjdk@17/17.0.21.0.3/libexec/openjdk.jdk/Contents/Home` |
+| JDK | OpenJDK 17.0.21 at `/opt/homebrew/Cellar/openjdk@17/17.0.21.1/libexec/openjdk.jdk/Contents/Home` |
 | Android SDK | `/Users/sundi/Library/Android/sdk` |
 | Platform tools | 37.0.1 |
 | Emulator | 37.2.13.0 |
@@ -23,7 +23,7 @@ No Android Studio installation was found; the working environment is CLI-first. 
 Recommended shell environment:
 
 ```bash
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@17/17.0.21.0.3/libexec/openjdk.jdk/Contents/Home
+export JAVA_HOME=/opt/homebrew/Cellar/openjdk@17/17.0.21.1/libexec/openjdk.jdk/Contents/Home
 export ANDROID_HOME=/Users/sundi/Library/Android/sdk
 export ANDROID_SDK_ROOT=/Users/sundi/Library/Android/sdk
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"

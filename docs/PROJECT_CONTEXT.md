@@ -4,9 +4,9 @@ Last updated: 24 November 2026 (Asia/Kolkata)
 
 ## Current state
 
-Kaju Goals now has a substantial local-first Android development build with optional user-owned Google Drive sync. It is not a Play release and is not yet production-complete. The dominant loop works on the Pixel 9 Pro API 36 AVD: type an ordinary sentence or use a quick start, review an editable inferred measurement, create the goal, log or correct progress in two actions, backdate entries, inspect exact history and a weekly review, and organize growing lists with search, pinning, categories, duplication, and bulk archive.
+Kaju Goals 1.0.0 is locally prepared and verified for its first public Google Play production release. The signed upload AAB, production listing, privacy policy, Data safety answers, icon, feature graphic, and four fictional-data phone screenshots are ready. Play Console submission is the remaining external step. The dominant loop works on the Pixel 9 Pro API 36 AVD: type an ordinary sentence or use a quick start, review an editable inferred measurement, create the goal, log or correct progress in two actions, backdate entries, inspect exact history and a weekly review, and organize growing lists with search, pinning, categories, duplication, and bulk archive.
 
-The public repository is `https://github.com/chandsharma/kaju-goals`. Play Console publication is explicitly deferred until the user confirms. The current debug build is installed on the connected physical Pixel with existing app data preserved.
+The public repository is `https://github.com/chandsharma/kaju-goals`. The user explicitly authorized a public Play production release on 24 November 2026. The production package is `com.chandsharma.kajugoals`; debug remains a separately installed `.debug` package, so physical-device development data is not overwritten.
 
 ## Product identity
 
@@ -15,7 +15,7 @@ The public repository is `https://github.com/chandsharma/kaju-goals`. Play Conso
 | Product name | Kaju Goals |
 | Application ID | `com.chandsharma.kajugoals` |
 | Debug application ID | `com.chandsharma.kajugoals.debug` |
-| Version | `2` / `0.2.0-dev` |
+| Version | `3` / `1.0.0` |
 | Primary user | The owner as the first real user; broader launch audience remains open |
 | Primary promise | Make personal goals and progress effortless to track |
 | Primary destinations | Today, Goals, Progress, You |
@@ -41,7 +41,7 @@ The public repository is `https://github.com/chandsharma/kaju-goals`. Play Conso
 - JSON full backup/merge restore and CSV export through Android's document picker
 - Optional biometric or device-credential app lock, stored only on the device
 - Glance home-screen widget showing the next active goal and progress and opening Kaju Goals
-- Optional Google Drive hidden app-data sync using only short-lived `drive.appdata` authorization; WorkManager retries changes when connected; sync can be turned off without deleting either copy; no Kaju account/backend, analytics, ads, or trackers
+- Optional Google Drive hidden app-data sync using only short-lived `drive.appdata` authorization; WorkManager retries changes when connected; sync can be turned off without deleting either copy; users can permanently delete every hidden Drive snapshot in-app while retaining local data; no Kaju account/backend, analytics, ads, or trackers
 
 ## Data and privacy
 
@@ -59,7 +59,7 @@ The implementation uses Kotlin, Jetpack Compose, Material 3 foundations, Navigat
 
 Verified on 24 November 2026 using the `NoDoomPolicyPixel9Pro` Android 16/API 36 AVD at 1280 × 2856, 480 dpi and installed on the USB-connected physical Pixel 9 Pro without clearing or uninstalling its existing package data.
 
-- `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :app:bundleRelease :app:connectedDebugAndroidTest` — passed
+- `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:lintRelease :app:assembleRelease :app:bundleRelease :app:connectedDebugAndroidTest` — passed
 - `./gradlew :app:connectedDebugAndroidTest` — 12/12 tests passed on the AVD, including v1→v2→v3 migrations, natural-title inference, manual inference override, correction editing, quick-start/currency behavior, and weekly progress behavior
 - Local tests include deterministic sync merge/restore/tombstone coverage, legacy Drive schema decoding, Indian-number inference, pace calculations, recurrence period boundaries, and integer INR formatting
 - Debug installation used `adb install -r`; no package data was deliberately cleared or app uninstalled
@@ -68,23 +68,24 @@ Verified on 24 November 2026 using the `NoDoomPolicyPixel9Pro` Android 16/API 36
 - Interactively verified sentence-first and template creation, editable inference, immediately visible log confirmation, Add/Subtract/Set-total correction modes, backdate affordance, exact 1/12 state, weekly review, progress entry edit/delete controls, search/list organization, portable-data controls, and the optional/off Drive privacy state
 - Visually inspected light and dark Today, 130% font scaling, portrait and landscape, focused creation, goal detail, quick log, Goals list, Progress review, and You/data controls on the AVD
 - Verified navigation regression: a completed create flow no longer reappears as a stale form when returning to its origin tab
-- `zipalign -c -P 16 -v 4` passed for the unsigned release APK
-- Debug APK signature verifies with one signer and APK Signature Scheme v2
-- Release APK is intentionally unsigned; no release signing identity was created or used
-- Debug APK SHA-256: `0ee69a26952ce6ee2f1a0d3be1389c1367e18555d92f952125927a6145d036ef`
-- Unsigned release APK SHA-256: `fb3fd4aea60d27083aa53b041ce8114a5f50db89109857a698b66d3e0e7b8cd7`
-- Unsigned/unpublished release AAB SHA-256: `58c1dd20f74c0f5a4322525c9f8a785802429607ab973c6a810ed0d402313589`
+- `zipalign -c -P 16 -v 4` passed for the signed, minified release APK
+- Signed release AAB and APK verify against the existing owner-controlled upload certificate; the APK verifies with APK Signature Scheme v2
+- Production manifest inspection confirms application ID `com.chandsharma.kajugoals`, version code `3`, version name `1.0.0`, min SDK 26, target/compile SDK 36, and no unexpected sensitive permission
+- Signed release APK SHA-256: `79eaf961b5d56ae3bfd713db11db6083ddbcfde641b82cfe3e96750c8ee8f2b1`
+- Signed release AAB SHA-256: `c63f52ee53f324adcf8a975a93da93742ab1a5fb57ca87fedf882065dbc4bd97`
+- Release rendering was visually inspected from the signed production APK; Play assets are under `docs/play-assets/`
+- Full release evidence is recorded in `docs/RELEASE_VERIFICATION_1.0.0.md`
 
 Rendered development evidence using fictional data is under `docs/screenshots/development/`.
 
-## Known limitations before production readiness
+## Known limitations and post-launch work
 
-1. Google Drive OAuth and merge logic are implemented, but the first real-account upload/fresh-install restore journey still needs completion by the user on the connected physical Pixel. While the OAuth consent screen remains in Testing, each Google account must be listed as a test user; the app itself does not hard-code an account.
+1. Google Drive OAuth and merge logic are implemented, but the first real-account upload/fresh-install restore journey still needs completion by the owner on the connected physical Pixel. The production OAuth audience/client must use the Play App Signing SHA-1 obtained after the first Play upload; the app itself does not hard-code an account.
 2. The widget is intentionally glanceable and opens the app; a direct widget log action remains future work.
 3. Attachments remain deferred until synced-byte storage, deletion, quotas, recovery, and privacy semantics are explicitly designed and tested.
 4. Large datasets, 1.5× font scale, TalkBack traversal, tablet/foldable screenshots, performance, and long-duration reminder/sync reliability still need dedicated validation.
 5. Automated screenshot regression is deferred because the stable AGP 9.0 toolchain only supports the deprecated standalone preview-screenshot plugin; adopting AGP 9.5+ and API 37 is a separate toolchain decision.
-6. Release signing, Play disclosures, store assets, closed testing, and publishing have not begun. The production OAuth Android client must later use the base application ID and Play App Signing SHA-1.
+6. Play Console may impose a review period or a closed-testing gate based on the publisher account. These are external status gates, not unverified local implementation claims, and must be reported exactly as shown by Console.
 
 ## Open product decisions
 

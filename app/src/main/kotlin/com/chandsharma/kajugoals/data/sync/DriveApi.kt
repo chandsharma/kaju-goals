@@ -108,6 +108,14 @@ class DriveApi @Inject constructor() {
         return json.decodeFromString(response.body)
     }
 
+    fun deleteSnapshot(accessToken: String, metadata: DriveFileMetadata) {
+        request(
+            method = "DELETE",
+            url = "https://www.googleapis.com/drive/v3/files/${metadata.id}",
+            accessToken = accessToken,
+        )
+    }
+
     private fun request(
         method: String,
         url: String,

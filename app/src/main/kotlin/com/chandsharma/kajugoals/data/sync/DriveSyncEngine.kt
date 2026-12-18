@@ -119,6 +119,12 @@ class DriveSyncEngine @Inject constructor(
         }
     }
 
+    suspend fun deleteRemoteSnapshots(accessToken: String) = withContext(Dispatchers.IO) {
+        driveApi.listSnapshots(accessToken).forEach { metadata ->
+            driveApi.deleteSnapshot(accessToken, metadata)
+        }
+    }
+
     private suspend fun performSync(accessToken: String) {
         val localPayload = readLocalPayload()
         val remoteFiles = driveApi.listSnapshots(accessToken)

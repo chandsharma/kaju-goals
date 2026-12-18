@@ -16,16 +16,24 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import com.chandsharma.kajugoals.BuildConfig
 import com.chandsharma.kajugoals.data.sync.SyncPhase
 import com.chandsharma.kajugoals.data.sync.SyncUiState
 import com.chandsharma.kajugoals.ui.format.formatTimestamp
@@ -37,6 +45,7 @@ fun YouScreen(
     syncState: SyncUiState,
     onConnectOrSync: () -> Unit,
     onDisconnect: () -> Unit,
+    onDeleteDriveBackup: () -> Unit,
     onExportJson: () -> Unit,
     onExportCsv: () -> Unit,
     onImportJson: () -> Unit,
@@ -44,6 +53,8 @@ fun YouScreen(
     appLockAvailable: Boolean,
     onAppLockChange: (Boolean) -> Unit,
 ) {
+    val uriHandler = LocalUriHandler.current
+    var showDeleteDriveDialog by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -205,6 +216,12 @@ fun YouScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        OutlinedButton(
+                            onClick = { showDeleteDriveDialog = true },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Delete Drive backup")
+                        }
                     }
                 }
             }
@@ -218,16 +235,58 @@ fun YouScreen(
                 ) {
                     Text("Kaju Goals", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Development build 0.1.0",
+                        "Version ${BuildConfig.VERSION_NAME}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        "Open-source development build. Cloud restore is merge-first: a fresh empty install downloads existing Drive data before it can upload anything.",
+                        "Open source and private by default. Cloud restore is merge-first: a fresh empty install downloads existing Drive data before it can upload anything.",
                         style = MaterialTheme.typography.bodyLarge,
                     )
+                    OutlinedButton(
+                        onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("Privacy policy")
+                    }
+                    OutlinedButton(
+                        onClick = { uriHandler.openUri(SOURCE_CODE_URL) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("Source code")
+                    }
                 }
             }
         }
     }
+
+    if (showDeleteDriveDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDriveDialog = false },
+            title = { Text("Delete Drive backup?") },
+            text = {
+                Text(
+                    "This permanently removes every Kaju Goals backup file from the connected Google Drive and turns sync off. Your data on this device stays.",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteDriveDialog = false
+                        onDeleteDriveBackup()
+                    },
+                ) {
+                    Text("Delete backup", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDriveDialog = false }) {
+                    Text("Cancel")
+                }
+            },
+        )
+    }
 }
+
+private const val PRIVACY_POLICY_URL = "https://chandsharma.github.io/kaju-goals/privacy/"
+private const val SOURCE_CODE_URL = "https://github.com/chandsharma/kaju-goals"

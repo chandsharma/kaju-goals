@@ -8,7 +8,7 @@
         android:pathData="M54,18A36,36 0,1 0,90 54A36,36 0,0 0,54 18M54,27A27,27 0,1 1,27 54A27,27 0,0 1,54 27" />
     <path
         android:fillColor="#111416"
-        android:pathData="M52,39h6v19h-6zM52,63h6v6h-6z" />
+        android:pathData="M38,54l6,-6l8,8l16,-19l7,6l-22,27z" />
     <path
         android:fillColor="#B8DCE6"
         android:pathData="M54,18A36,36 0,0 1,90 54h-9A27,27 0,0 0,54 27z" />

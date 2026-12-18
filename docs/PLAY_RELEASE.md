@@ -1,6 +1,23 @@
 # Google Play release route
 
-Last verified: 19 November 2026
+Last verified: 24 November 2026
+
+## Kaju Goals release status
+
+The user authorized a public production release on 24 November 2026. Local release preparation is complete; Play Console submission/review state must be updated here after the external workflow.
+
+| Item | Value |
+| --- | --- |
+| App | Kaju Goals |
+| Package | `com.chandsharma.kajugoals` |
+| Version | code `3`, name `1.0.0` |
+| Signed AAB | `app/build/outputs/bundle/release/app-release.aab` |
+| AAB SHA-256 | `c63f52ee53f324adcf8a975a93da93742ab1a5fb57ca87fedf882065dbc4bd97` |
+| Upload certificate | Matches the fingerprint documented below |
+| Play Console status | Not yet submitted at this checkpoint |
+| Listing/declarations | `docs/PLAY_LISTING.md` |
+| Verification | `docs/RELEASE_VERIFICATION_1.0.0.md` |
+| Privacy policy | `https://chandsharma.github.io/kaju-goals/privacy/` |
 
 ## Publisher
 
@@ -10,7 +27,7 @@ Last verified: 19 November 2026
 | Google account | `temstir@gmail.com` |
 | Developer ID | `8287137183353797722` |
 
-Create a new Play Console app for this project after its name and globally unique application ID are final. Never reuse another app's package identity, signing registration, OAuth client, listing, or Data safety answers.
+Create a new Play Console app for this project. Never reuse another app's package identity, signing registration, OAuth client, listing, or Data safety answers.
 
 ## Existing upload signing material
 

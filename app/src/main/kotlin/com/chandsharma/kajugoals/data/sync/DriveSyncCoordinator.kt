@@ -21,6 +21,7 @@ interface DriveSyncCoordinator {
     suspend fun requestAccess(): DriveAuthorizationOutcome
     fun resultFromIntent(intent: Intent?): DriveAuthorizationOutcome
     suspend fun sync(accessToken: String)
+    suspend fun deleteRemoteSnapshots(accessToken: String)
 }
 
 @Singleton
@@ -42,6 +43,8 @@ class DefaultDriveSyncCoordinator @Inject constructor(
     override suspend fun requestAccess() = authorization.requestAccess()
     override fun resultFromIntent(intent: Intent?) = authorization.resultFromIntent(intent)
     override suspend fun sync(accessToken: String) = engine.sync(accessToken)
+    override suspend fun deleteRemoteSnapshots(accessToken: String) =
+        engine.deleteRemoteSnapshots(accessToken)
 }
 
 object DisabledDriveSyncCoordinator : DriveSyncCoordinator {
@@ -59,4 +62,5 @@ object DisabledDriveSyncCoordinator : DriveSyncCoordinator {
     override fun resultFromIntent(intent: Intent?): DriveAuthorizationOutcome =
         error("Google Drive sync is unavailable")
     override suspend fun sync(accessToken: String) = Unit
+    override suspend fun deleteRemoteSnapshots(accessToken: String) = Unit
 }
